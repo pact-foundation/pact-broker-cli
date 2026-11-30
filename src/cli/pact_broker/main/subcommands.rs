@@ -1,5 +1,11 @@
 use clap::{Arg, ArgGroup, Command};
 
+/// Dry run is on for the bare `--dry-run` flag and for an environment variable set to exactly
+/// `true`, as in the Ruby client. Any other value of the variable leaves it off.
+fn dry_run_value_parser(value: &str) -> Result<bool, std::convert::Infallible> {
+    Ok(value == "true")
+}
+
 pub fn add_broker_auth_arguments() -> Vec<Arg> {
     vec![
         Arg::new("broker-base-url")
@@ -558,6 +564,8 @@ pub fn add_can_i_deploy_subcommand() -> Command {
     .arg(Arg::new("dry-run")
         .long("dry-run")
         .num_args(0)
+        .env("PACT_BROKER_CAN_I_DEPLOY_DRY_RUN")
+        .value_parser(dry_run_value_parser)
         .action(clap::ArgAction::SetTrue)
         .help("When dry-run is enabled, always exit process with a success code. Can also be enabled by setting the environment variable PACT_BROKER_CAN_I_DEPLOY_DRY_RUN=true. This mode is useful when setting up your CI/CD pipeline for the first time, or in a 'break glass' situation where you need to knowingly deploy what Pact considers a breaking change. For the second scenario, it is recommended to use the environment variable and just set it for the build required to deploy that particular version, so you don't accidentally leave the dry run mode enabled."))
 
@@ -595,8 +603,10 @@ pub fn add_can_i_merge_subcommand() -> Command {
     .arg(Arg::new("dry-run")
         .long("dry-run")
         .num_args(0)
+        .env("PACT_BROKER_CAN_I_MERGE_DRY_RUN")
+        .value_parser(dry_run_value_parser)
         .action(clap::ArgAction::SetTrue)
-        .help("When dry-run is enabled, always exit process with a success code. Can also be enabled by setting the environment variable PACT_BROKER_CAN_I_DEPLOY_DRY_RUN=true. This mode is useful when setting up your CI/CD pipeline for the first time, or in a 'break glass' situation where you need to knowingly deploy what Pact considers a breaking change. For the second scenario, it is recommended to use the environment variable and just set it for the build required to deploy that particular version, so you don't accidentally leave the dry run mode enabled."))
+        .help("When dry-run is enabled, always exit process with a success code. Can also be enabled by setting the environment variable PACT_BROKER_CAN_I_MERGE_DRY_RUN=true. This mode is useful when setting up your CI/CD pipeline for the first time, or in a 'break glass' situation where you need to knowingly deploy what Pact considers a breaking change. For the second scenario, it is recommended to use the environment variable and just set it for the build required to deploy that particular version, so you don't accidentally leave the dry run mode enabled."))
 
 .args(crate::cli::add_ssl_arguments())
 }
