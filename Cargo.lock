@@ -2840,9 +2840,9 @@ dependencies = [
 
 [[package]]
 name = "pact_consumer"
-version = "1.4.11"
+version = "1.4.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c9994e4aa15b2e1e069045e26f1540f58b897265cda56bec53c71e4e16170f5a"
+checksum = "43f969c7f793a80cd522402512a41cebb0629691465c537d65a77cae7f8f3d1f"
 dependencies = [
  "anyhow",
  "async-trait",
